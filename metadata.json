@@ -1,0 +1,6 @@
+{
+  "name": "TracePoint — Lost & Found Detective",
+  "description": "AI-powered Lost & Found Detective platform for intelligent multimodal item matching, ownership verification, and verified item recovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

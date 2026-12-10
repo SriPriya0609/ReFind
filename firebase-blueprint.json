@@ -1,0 +1,267 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe user profile without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "itemsReportedCount": { "type": "integer" },
+        "itemsRecoveredCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "itemsReportedCount", "itemsRecoveredCount", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII and contact preferences for a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "preferredContact": { "type": "string", "enum": ["in_app", "email", "phone", "desk"] },
+        "campusOrCity": { "type": "string", "maxLength": 120 },
+        "emailVerified": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "preferredContact", "emailVerified", "suspended", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin role assignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "ItemReport": {
+      "title": "ItemReport",
+      "description": "Lost or found item report without raw PII.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "type": { "type": "string", "enum": ["lost", "found"] },
+        "itemName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Electronics",
+            "Wallets and purses",
+            "Identity cards",
+            "Bags",
+            "Jewellery",
+            "Clothing",
+            "Books and stationery",
+            "Keys",
+            "Accessories",
+            "Other"
+          ]
+        },
+        "description": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "colour": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "distinctiveFeatures": { "type": "string", "maxLength": 600 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "eventDateTime": { "type": "string", "minLength": 4, "maxLength": 60 },
+        "additionalDetails": { "type": "string", "maxLength": 800 },
+        "contactPreference": { "type": "string", "enum": ["in_app", "email_after_verify", "desk_handoff"] },
+        "custodyStatus": { "type": "string", "enum": ["with_finder", "security_desk", "owner_searching", "returned"] },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "mediaId": { "type": "string", "maxLength": 128 },
+        "aiVisualSummary": { "type": "string", "maxLength": 1000 },
+        "aiTags": { "type": "array" },
+        "status": { "type": "string", "enum": ["open", "matched", "verifying", "recovered", "flagged", "archived"] },
+        "flaggedReason": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "ownerName",
+        "type",
+        "itemName",
+        "category",
+        "description",
+        "colour",
+        "brand",
+        "distinctiveFeatures",
+        "location",
+        "eventDateTime",
+        "additionalDetails",
+        "contactPreference",
+        "custodyStatus",
+        "imageUrl",
+        "mediaId",
+        "aiVisualSummary",
+        "aiTags",
+        "status",
+        "flaggedReason",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReportMedia": {
+      "title": "ReportMedia",
+      "description": "Write-once compressed image payload linked to an item report.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mimeType": { "type": "string", "enum": ["image/jpeg", "image/png", "image/webp"] },
+        "dataUrl": { "type": "string", "minLength": 20, "maxLength": 250000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "reportId", "mimeType", "dataUrl", "createdAt"]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "AI-detected match between a lost report and found report with verification and recovery workflow.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lostReportId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lostOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lostOwnerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "lostItemName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "foundReportId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "foundOwnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "foundOwnerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "foundItemName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "participantIds": { "type": "array" },
+        "overallScore": { "type": "number" },
+        "visualScore": { "type": "number" },
+        "textScore": { "type": "number" },
+        "locationScore": { "type": "number" },
+        "timeScore": { "type": "number" },
+        "aiReasoning": { "type": "string", "maxLength": 1200 },
+        "matchedSignals": { "type": "array" },
+        "verificationQuestions": { "type": "array" },
+        "verificationAnswers": { "type": "array" },
+        "verificationScore": { "type": "number" },
+        "verificationFeedback": { "type": "string", "maxLength": 1000 },
+        "verificationStatus": { "type": "string", "enum": ["pending", "questions_ready", "submitted", "verified", "rejected", "disputed"] },
+        "recoveryStatus": { "type": "string", "enum": ["matching", "verifying", "verified", "handoff_scheduled", "recovered", "disputed"] },
+        "handoffLocation": { "type": "string", "maxLength": 200 },
+        "handoffTime": { "type": "string", "maxLength": 100 },
+        "handoffNotes": { "type": "string", "maxLength": 500 },
+        "handoffCode": { "type": "string", "maxLength": 24 },
+        "disputeReason": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "lostReportId",
+        "lostOwnerId",
+        "lostOwnerName",
+        "lostItemName",
+        "foundReportId",
+        "foundOwnerId",
+        "foundOwnerName",
+        "foundItemName",
+        "participantIds",
+        "overallScore",
+        "visualScore",
+        "textScore",
+        "locationScore",
+        "timeScore",
+        "aiReasoning",
+        "matchedSignals",
+        "verificationQuestions",
+        "verificationAnswers",
+        "verificationScore",
+        "verificationFeedback",
+        "verificationStatus",
+        "recoveryStatus",
+        "handoffLocation",
+        "handoffTime",
+        "handoffNotes",
+        "handoffCode",
+        "disputeReason",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User notification for matches, verification, recovery, and admin alerts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "category": { "type": "string", "enum": ["match", "verification", "recovery", "system", "admin"] },
+        "relatedReportId": { "type": "string", "maxLength": 128 },
+        "relatedMatchId": { "type": "string", "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "message", "category", "relatedReportId", "relatedMatchId", "read", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Audit and recent activity log entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "detail": { "type": "string", "maxLength": 400 },
+        "targetType": { "type": "string", "enum": ["report", "match", "recovery", "admin", "auth"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorId", "actorName", "action", "detail", "targetType", "targetId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public-safe user profile documents."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Strictly isolated user PII and contact preferences."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator lookup collection."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ItemReport" },
+      "description": "Lost and found item reports."
+    },
+    "/reportMedia/{mediaId}": {
+      "schema": { "$ref": "#/entities/ReportMedia" },
+      "description": "Write-once compressed image data linked to item reports."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "AI match records, ownership verification, and recovery state."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Per-user notifications."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "User and system activity logs."
+    }
+  }
+}
